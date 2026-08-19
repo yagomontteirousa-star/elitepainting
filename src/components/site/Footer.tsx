@@ -99,7 +99,24 @@ export function Footer() {
           <p>
             © {new Date().getFullYear()} {BUSINESS.name}. All rights reserved.
           </p>
-          <p>{BUSINESS.area}</p>
+          <div className="flex flex-wrap items-center gap-4">
+            <p>{BUSINESS.area}</p>
+            <a
+              href="https://masterdigital.dev/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-primary-foreground/60 transition-colors hover:text-primary-foreground"
+            >
+              Site desenvolvido por
+              <img
+                src="/media/master-digital-logo.png"
+                alt="Master Digital"
+                width="2038"
+                height="655"
+                className="h-[22px] w-auto shrink-0 object-contain"
+              />
+            </a>
+          </div>
         </div>
       </div>
     </footer>
