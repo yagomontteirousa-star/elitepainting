@@ -1,126 +1,139 @@
-import { useEffect, useState } from "react";
-import { ArrowRight, Star } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowRight, Check, Pause, Play, Star } from "lucide-react";
 import { BUSINESS } from "@/lib/business";
 
-const SLIDES = [
-  {
-    src: "/media/interior-remodel.webp",
-    alt: "Bright completed interior remodel with vaulted ceiling, white trim, and fresh paint by Elite Carpentry and Painting",
-  },
-  {
-    src: "/media/exterior-two-tone.webp",
-    alt: "Completed exterior painting with two-tone trim on a Massachusetts property",
-  },
-  {
-    src: "/media/bathroom-highend.webp",
-    alt: "High-end bathroom renovation with freestanding tub and custom lighting",
-  },
-  {
-    src: "/media/exterior-storefront.webp",
-    alt: "Completed exterior painting on a multi-story storefront building",
-  },
-];
-
 export function Hero() {
-  const [active, setActive] = useState(0);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(true);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = window.setInterval(() => {
-      setActive((index) => (index + 1) % SLIDES.length);
-    }, 6000);
-    return () => window.clearInterval(id);
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    videoRef.current?.pause();
+    setPlaying(false);
   }, []);
+
+  const toggleVideo = () => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    if (video.paused) {
+      void video.play();
+      setPlaying(true);
+    } else {
+      video.pause();
+      setPlaying(false);
+    }
+  };
 
   return (
     <section
       id="top"
-      className="relative isolate flex flex-col items-center justify-center overflow-hidden px-5 py-24 sm:min-h-[82vh] sm:py-32"
+      className="relative isolate overflow-hidden px-5 pb-20 pt-32 sm:px-8 sm:pb-28 sm:pt-36"
     >
-      <div className="absolute inset-0 -z-20 bg-ink">
-        {SLIDES.map((slide, index) => (
-          <img
-            key={slide.src}
-            src={slide.src}
-            alt={active === index ? slide.alt : ""}
-            width="1600"
-            height="1200"
-            fetchPriority={index === 0 ? "high" : "low"}
-            decoding="async"
-            aria-hidden={active !== index}
-            className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-[1400ms] ease-out motion-safe:animate-[kenburns_9s_ease-out_forwards] ${
-              active === index ? "opacity-100" : "opacity-0"
-            }`}
-          />
-        ))}
-      </div>
-      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-ink/70 via-ink/45 to-ink/75" />
+      <div className="absolute inset-x-0 top-0 -z-20 h-[72%] bg-sand" aria-hidden="true" />
+      <div
+        className="absolute -right-24 top-20 -z-10 h-72 w-72 rounded-full bg-secondary/70 blur-3xl"
+        aria-hidden="true"
+      />
 
-      <div className="relative flex max-w-2xl flex-col items-center text-center">
-        <div className="flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.24em] text-bronze-soft">
-          <span className="h-px w-6 bg-bronze-soft" aria-hidden="true" />
-          Painting &amp; carpentry — Massachusetts
-          <span className="h-px w-6 bg-bronze-soft" aria-hidden="true" />
+      <div className="mx-auto grid max-w-[1240px] items-center gap-14 lg:grid-cols-[0.82fr_1.18fr] lg:gap-16">
+        <div className="relative z-10">
+          <h1 className="max-w-[10ch] font-display text-[3.25rem] leading-[0.93] tracking-[-0.035em] text-ink sm:text-[4.8rem] lg:text-[5.55rem]">
+            Finish work that changes how a home feels.
+          </h1>
+          <p className="mt-7 max-w-xl text-[15px] leading-7 text-muted-foreground sm:text-base">
+            Precise painting, refined carpentry, and careful preparation for interiors and exteriors
+            across {BUSINESS.area}.
+          </p>
+
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <a
+              href="#contact"
+              className="group inline-flex min-h-14 items-center justify-center gap-3 rounded-full bg-ink px-7 text-[11px] font-bold uppercase tracking-[0.14em] text-primary-foreground shadow-lift transition-all duration-300 hover:-translate-y-1 hover:bg-bronze"
+            >
+              Get a free estimate
+              <ArrowRight
+                className="h-4 w-4 transition-transform group-hover:translate-x-1"
+                aria-hidden="true"
+              />
+            </a>
+            <a
+              href={BUSINESS.phoneHref}
+              className="inline-flex min-h-14 items-center justify-center rounded-full bg-card px-7 text-[11px] font-bold uppercase tracking-[0.14em] text-ink shadow-elegant transition-all duration-300 hover:-translate-y-1 hover:shadow-lift"
+            >
+              Call {BUSINESS.phoneDisplay}
+            </a>
+          </div>
+
+          <ul className="mt-8 flex flex-wrap gap-x-5 gap-y-3 text-[12px] font-semibold text-foreground/70">
+            <li className="flex items-center gap-2">
+              <Check className="h-4 w-4 text-bronze" aria-hidden="true" /> Licensed &amp; insured
+            </li>
+            <li className="flex items-center gap-2">
+              <Check className="h-4 w-4 text-bronze" aria-hidden="true" /> Free on-site estimates
+            </li>
+          </ul>
         </div>
 
-        <h1 className="mt-5 font-display text-[2.75rem] leading-[1] tracking-[-0.02em] text-primary-foreground sm:text-[3.75rem] lg:text-[4.5rem]">
-          Elevated finishes,
-          <br />
-          <span className="italic text-bronze-soft">built</span> around your home.
-        </h1>
-
-        <p className="mt-6 max-w-md text-[15px] leading-7 text-primary-foreground/75">
-          Precise painting, refined carpentry, and thoughtful preparation for interiors and
-          exteriors across Greater Boston, the North Shore, and the South Shore.
-        </p>
-
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-          <a
-            href="#contact"
-            className="group inline-flex min-h-13 items-center justify-center gap-3 rounded-full bg-primary-foreground px-7 text-[11px] font-bold uppercase tracking-[0.14em] text-ink shadow-lift transition-all duration-300 hover:-translate-y-1 hover:bg-bronze hover:text-primary-foreground"
-          >
-            Get a free estimate
-            <ArrowRight
-              className="h-4 w-4 transition-transform group-hover:translate-x-1"
+        <div className="relative mx-auto w-full max-w-3xl lg:mx-0">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-[24px_24px_72px_24px] bg-ink shadow-float sm:aspect-[16/11] lg:aspect-[5/6]">
+            <video
+              ref={videoRef}
+              className="h-full w-full object-cover"
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              poster="/media/project-video-poster.webp"
+              aria-label="Completed Elite interior project with custom finishes"
+            >
+              <source src="/media/elite-interior-project-video.mp4" type="video/mp4" />
+            </video>
+            <div
+              className="absolute inset-0 bg-gradient-to-t from-ink/65 via-transparent to-ink/10"
               aria-hidden="true"
             />
-          </a>
-          <a
-            href={BUSINESS.phoneHref}
-            className="inline-flex min-h-13 items-center justify-center rounded-full border border-primary-foreground/35 px-7 text-[11px] font-bold uppercase tracking-[0.14em] text-primary-foreground transition-all duration-300 hover:-translate-y-1 hover:border-primary-foreground/70"
-          >
-            Call {BUSINESS.phoneDisplay}
-          </a>
-        </div>
 
-        <div className="mt-8 flex items-center gap-4 text-[11px] font-semibold uppercase tracking-[0.1em] text-primary-foreground/65">
-          <span className="flex items-center gap-1.5 text-primary-foreground">
-            <Star className="h-3.5 w-3.5 fill-bronze-soft text-bronze-soft" aria-hidden="true" />
-            {BUSINESS.googleRating} rated
-          </span>
-          <span className="h-1 w-1 rounded-full bg-primary-foreground/30" aria-hidden="true" />
-          <span>Licensed &amp; insured</span>
-          <span
-            className="hidden h-1 w-1 rounded-full bg-primary-foreground/30 sm:block"
-            aria-hidden="true"
-          />
-          <span className="hidden sm:block">Free on-site estimates</span>
-        </div>
-
-        <div className="mt-9 flex items-center gap-2" role="tablist" aria-label="Hero photos">
-          {SLIDES.map((slide, index) => (
             <button
-              key={slide.src}
               type="button"
-              role="tab"
-              aria-selected={active === index}
-              aria-label={`Show photo ${index + 1}`}
-              onClick={() => setActive(index)}
-              className={`h-1.5 rounded-full transition-all duration-300 ${
-                active === index ? "w-6 bg-primary-foreground" : "w-1.5 bg-primary-foreground/35"
-              }`}
+              onClick={toggleVideo}
+              className="absolute right-5 top-5 flex min-h-11 items-center gap-2 rounded-full bg-card/92 px-4 text-[10px] font-bold uppercase tracking-[0.12em] text-ink shadow-elegant transition-transform hover:-translate-y-0.5"
+              aria-label={playing ? "Pause project video" : "Play project video"}
+            >
+              {playing ? (
+                <Pause className="h-3.5 w-3.5" aria-hidden="true" />
+              ) : (
+                <Play className="h-3.5 w-3.5" aria-hidden="true" />
+              )}
+              {playing ? "Pause" : "Play"}
+            </button>
+
+            <div className="absolute bottom-6 left-6 right-6 flex items-end justify-between gap-4 text-primary-foreground sm:bottom-8 sm:left-8 sm:right-8 lg:left-48">
+              <p className="max-w-xs font-display text-2xl leading-tight sm:text-3xl">
+                Real work. Real spaces. Elite finish.
+              </p>
+              <span className="hidden rounded-full border border-primary-foreground/25 px-4 py-2 text-[9px] font-bold uppercase tracking-[0.16em] sm:block">
+                Project film
+              </span>
+            </div>
+          </div>
+
+          <figure className="absolute -bottom-10 -left-8 hidden w-44 overflow-hidden rounded-2xl bg-card p-2 shadow-float lg:block xl:-left-14 xl:w-52">
+            <img
+              src="/media/project-custom-staircase.webp"
+              alt="Custom wood staircase and railing finished by Elite Carpentry and Painting"
+              width="790"
+              height="1080"
+              className="aspect-[4/5] w-full rounded-xl object-cover"
+              loading="eager"
+              decoding="async"
             />
-          ))}
+            <figcaption className="flex items-center justify-between px-2 pb-1 pt-3 text-[9px] font-bold uppercase tracking-[0.12em] text-muted-foreground">
+              Custom carpentry
+              <Star className="h-3 w-3 fill-bronze text-bronze" aria-hidden="true" />
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>

@@ -15,7 +15,7 @@ const TITLE = "Elite Carpentry & Painting | Massachusetts";
 const DESCRIPTION =
   "Premium interior and exterior painting, finish carpentry, wood finishing, and repairs across Greater Boston, the North Shore, and the South Shore.";
 const CANONICAL = "https://www.elitecarpentryandpainting.com/";
-const SOCIAL_IMAGE = `${CANONICAL}media/exterior-storefront.webp`;
+const SOCIAL_IMAGE = `${CANONICAL}media/project-multifamily-exterior.webp`;
 
 export const Route = createFileRoute("/")({
   component: Index,
@@ -29,8 +29,8 @@ export const Route = createFileRoute("/")({
       { property: "og:url", content: CANONICAL },
       { property: "og:locale", content: "en_US" },
       { property: "og:image", content: SOCIAL_IMAGE },
-      { property: "og:image:width", content: "1290" },
-      { property: "og:image:height", content: "630" },
+      { property: "og:image:width", content: "1080" },
+      { property: "og:image:height", content: "820" },
       {
         property: "og:image:alt",
         content: "Completed exterior painting project by Elite Carpentry and Painting",

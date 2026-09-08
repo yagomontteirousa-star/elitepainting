@@ -23,7 +23,7 @@ export function Header() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-3 sm:px-6">
       <div
-        className={`relative mx-auto mt-3 max-w-[1180px] rounded-[24px] border border-white/70 bg-card/92 backdrop-blur-xl transition-all duration-500 ${
+        className={`relative mx-auto mt-3 max-w-[1240px] rounded-[24px] bg-card/94 backdrop-blur-xl transition-all duration-500 ${
           scrolled || open ? "shadow-lift" : "shadow-elegant"
         }`}
       >

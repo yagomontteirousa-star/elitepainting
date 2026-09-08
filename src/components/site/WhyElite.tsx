@@ -1,58 +1,67 @@
-import { CalendarCheck, HardHat, MessageSquareText, Ruler } from "lucide-react";
+import { Check } from "lucide-react";
 import { Reveal } from "./Reveal";
 
 const POINTS = [
   {
-    icon: Ruler,
-    title: "Prep before paint",
-    text: "Every surface is repaired and sanded first, so the finish actually lasts.",
+    title: "Prepare the surface",
+    text: "Repairs, sanding, and protection are treated as part of the finish—not an afterthought.",
   },
   {
-    icon: HardHat,
-    title: "One crew, start to finish",
-    text: "The same team handles painting, carpentry, and repairs — no subcontracting.",
+    title: "Keep the work clear",
+    text: "The scope stays understandable from the first conversation through the final details.",
   },
   {
-    icon: CalendarCheck,
-    title: "Clean job sites, daily",
-    text: "Surfaces protected, debris cleared, every day you work with us.",
-  },
-  {
-    icon: MessageSquareText,
-    title: "You always know the plan",
-    text: "One point of contact from the estimate to the final walkthrough.",
+    title: "Look closely at the result",
+    text: "Edges, transitions, coverage, and cleanup receive the same attention as the main surface.",
   },
 ];
 
 export function WhyElite() {
   return (
-    <section className="bg-ink px-5 py-16 sm:px-8 sm:py-20">
-      <div className="mx-auto max-w-[1180px]">
-        <Reveal className="max-w-2xl">
-          <p className="eyebrow text-bronze-soft">Why Elite</p>
-          <h2 className="mt-4 font-display text-[2.3rem] leading-[0.98] tracking-[-0.02em] text-primary-foreground sm:text-[3rem]">
-            Built on preparation.{" "}
-            <span className="italic text-bronze-soft">Finished with precision.</span>
-          </h2>
+    <section className="bg-sand px-5 py-20 sm:px-8 sm:py-28">
+      <div className="mx-auto grid max-w-[1240px] gap-12 lg:grid-cols-[1.08fr_0.92fr] lg:items-center lg:gap-20">
+        <Reveal>
+          <figure className="relative overflow-hidden rounded-[24px_24px_64px_24px] shadow-float">
+            <img
+              src="/media/project-teal-exterior.webp"
+              alt="Elite crew completing exterior painting on a multi-story Massachusetts building"
+              width="1080"
+              height="820"
+              loading="lazy"
+              decoding="async"
+              className="aspect-[4/3] w-full object-cover"
+            />
+            <figcaption className="absolute bottom-5 left-5 rounded-xl bg-card px-4 py-3 text-[10px] font-bold uppercase tracking-[0.13em] text-ink shadow-elegant sm:bottom-7 sm:left-7">
+              Care from prep to finish
+            </figcaption>
+          </figure>
         </Reveal>
 
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {POINTS.map((point, index) => (
-            <Reveal
-              key={point.title}
-              delay={index * 60}
-              className="group rounded-[20px] bg-primary-foreground/[0.06] p-5 ring-1 ring-primary-foreground/10 transition-all duration-300 hover:-translate-y-1 hover:bg-primary-foreground/[0.09]"
-            >
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-primary-foreground/10 text-bronze-soft transition-transform duration-300 group-hover:scale-110">
-                <point.icon className="h-4.5 w-4.5" aria-hidden="true" />
-              </span>
-              <h3 className="mt-4 font-display text-lg text-primary-foreground">{point.title}</h3>
-              <p className="mt-2 text-[12.5px] leading-5 text-primary-foreground/60">
-                {point.text}
-              </p>
-            </Reveal>
-          ))}
-        </div>
+        <Reveal>
+          <h2 className="max-w-[11ch] font-display text-[2.8rem] leading-[0.94] tracking-[-0.035em] text-ink sm:text-[4.35rem]">
+            Preparation is part of the finish.
+          </h2>
+          <p className="mt-6 max-w-xl text-[14px] leading-7 text-muted-foreground">
+            Beautiful work begins before the first coat. Elite brings painting, carpentry, repairs,
+            and finishing into one considered process.
+          </p>
+
+          <div className="mt-9 grid gap-7">
+            {POINTS.map((point) => (
+              <div key={point.title} className="grid grid-cols-[auto_1fr] gap-4">
+                <span className="mt-0.5 flex h-8 w-8 items-center justify-center rounded-full bg-secondary text-bronze">
+                  <Check className="h-4 w-4" aria-hidden="true" />
+                </span>
+                <div>
+                  <h3 className="font-display text-xl text-ink">{point.title}</h3>
+                  <p className="mt-1.5 max-w-lg text-[13px] leading-6 text-muted-foreground">
+                    {point.text}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </Reveal>
       </div>
     </section>
   );

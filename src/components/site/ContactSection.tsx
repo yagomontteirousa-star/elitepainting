@@ -75,12 +75,9 @@ export function ContactSection() {
   return (
     <section id="contact" className="px-4 pb-8 pt-6 sm:px-6 sm:pb-10">
       <div className="relative mx-auto max-w-[1240px] overflow-hidden rounded-[32px] bg-ink p-5 shadow-float sm:rounded-[40px] sm:p-8 lg:p-12">
-        <div className="grain absolute inset-0" aria-hidden="true" />
-
         <div className="relative grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:gap-16">
           <Reveal className="px-1 py-4 sm:px-3 lg:py-8">
-            <p className="eyebrow text-bronze-soft">Free estimate</p>
-            <h2 className="mt-4 font-display text-[2.5rem] leading-[0.98] tracking-[-0.02em] text-primary-foreground sm:text-[3.6rem]">
+            <h2 className="font-display text-[2.5rem] leading-[0.98] tracking-[-0.02em] text-primary-foreground sm:text-[3.6rem]">
               Let&rsquo;s give your space{" "}
               <span className="italic text-bronze-soft">the finish it deserves.</span>
             </h2>
@@ -98,7 +95,7 @@ export function ContactSection() {
                   <Phone className="h-4 w-4" aria-hidden="true" />
                 </span>
                 <span>
-                  <span className="block text-[9px] font-bold uppercase tracking-[0.14em] text-primary-foreground/42">
+                  <span className="block text-[9px] font-bold uppercase tracking-[0.14em] text-primary-foreground/68">
                     Call
                   </span>
                   <span className="mt-1 block text-[13px] font-semibold text-primary-foreground">
@@ -114,7 +111,7 @@ export function ContactSection() {
                   <Mail className="h-4 w-4" aria-hidden="true" />
                 </span>
                 <span className="min-w-0">
-                  <span className="block text-[9px] font-bold uppercase tracking-[0.14em] text-primary-foreground/42">
+                  <span className="block text-[9px] font-bold uppercase tracking-[0.14em] text-primary-foreground/68">
                     Email
                   </span>
                   <span className="mt-1 block truncate text-[12px] font-semibold text-primary-foreground">
@@ -124,7 +121,7 @@ export function ContactSection() {
               </a>
             </div>
 
-            <div className="mt-6 grid gap-2.5 text-[12px] text-primary-foreground/48">
+            <div className="mt-6 grid gap-2.5 text-[12px] text-primary-foreground/68">
               <div className="flex items-center gap-3">
                 <Clock3 className="h-4 w-4 shrink-0 text-bronze-soft" aria-hidden="true" />
                 {BUSINESS.hours}

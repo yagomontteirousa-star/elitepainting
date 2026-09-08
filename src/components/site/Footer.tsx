@@ -7,7 +7,7 @@ export function Footer() {
       <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
         <a
           href="#contact"
-          className="group block border-y border-primary-foreground/12 py-8 sm:py-10"
+          className="group block rounded-[24px] bg-primary-foreground/[0.055] p-7 sm:p-10"
         >
           <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
             <h2 className="max-w-2xl font-display text-[2.6rem] leading-[0.96] tracking-[-0.02em] text-primary-foreground sm:text-[4.2rem] lg:text-[5rem]">
@@ -25,7 +25,7 @@ export function Footer() {
           <div>
             <a
               href="#top"
-              className="inline-flex rounded-[20px] bg-primary-foreground/[0.06] p-3"
+              className="inline-flex rounded-2xl bg-primary-foreground/[0.06] p-3"
               aria-label="Elite Carpentry and Painting — back to top"
             >
               <img
@@ -95,7 +95,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-3 border-t border-primary-foreground/10 pt-6 text-[10px] text-primary-foreground/38 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-14 flex flex-col gap-3 border-t border-primary-foreground/10 pt-6 text-[10px] text-primary-foreground/64 sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {new Date().getFullYear()} {BUSINESS.name}. All rights reserved.
           </p>
