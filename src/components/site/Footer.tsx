@@ -107,7 +107,7 @@ export function Footer() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 text-primary-foreground/60 transition-colors hover:text-primary-foreground"
             >
-              Site desenvolvido por
+              Website developed by
               <img
                 src="/media/master-digital-logo.png"
                 alt="Master Digital"
