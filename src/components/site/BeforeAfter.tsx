@@ -65,10 +65,10 @@ export function BeforeAfter() {
                   }`}
                 >
                   <img
-                    src={`/work/before-after/${item.key}-after.webp`}
+                    src={`/work/before-after/${item.key}-after-thumb.webp`}
                     alt=""
-                    width="1200"
-                    height="1600"
+                    width="120"
+                    height="160"
                     loading="lazy"
                     className="h-14 w-11 shrink-0 rounded-xl object-cover"
                   />
@@ -87,16 +87,16 @@ export function BeforeAfter() {
             <img
               src={`/work/before-after/${pair.key}-after.webp`}
               alt={`${pair.label} after`}
-              width="1200"
-              height="1600"
+              width="900"
+              height="1200"
               loading="lazy"
               className="absolute inset-0 h-full w-full object-cover"
             />
             <img
               src={`/work/before-after/${pair.key}-before.webp`}
               alt={`${pair.label} before`}
-              width="1200"
-              height="1600"
+              width="900"
+              height="1200"
               loading="lazy"
               className="absolute inset-0 h-full w-full object-cover"
               style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}

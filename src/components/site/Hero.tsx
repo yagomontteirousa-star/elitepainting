@@ -1,16 +1,33 @@
-import { useEffect, useRef } from "react";
 import { Star } from "lucide-react";
 import { BUSINESS } from "@/lib/business";
 import { GoogleGIcon } from "./GoogleGIcon";
 
+// ponytail: placeholder picks until the client sends new hero photos.
+const MOSAIC = [
+  {
+    id: "exterior-887",
+    label: "Exteriors",
+    alt: "Modern home exterior with cedar soffits and blue siding",
+    w: 1200,
+    h: 1600,
+  },
+  {
+    id: "bath-2746",
+    label: "Bathrooms",
+    alt: "Bathroom remodel with double vanity and dark accent wall",
+    w: 1200,
+    h: 1600,
+  },
+  {
+    id: "kitchen-2505",
+    label: "Kitchens",
+    alt: "Kitchen remodel with navy cabinets and blue tile backsplash",
+    w: 1024,
+    h: 768,
+  },
+];
+
 export function Hero() {
-  const videoRef = useRef<HTMLVideoElement>(null);
-
-  useEffect(() => {
-    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    videoRef.current?.pause();
-  }, []);
-
   return (
     <section id="top" className="relative overflow-hidden bg-ink text-white">
       <div
@@ -60,49 +77,33 @@ export function Hero() {
           </a>
         </div>
 
-        {/* Mosaic of real work: video tall left, two photos stacked right */}
+        {/* Mosaic of real work: one tall photo left, two stacked right */}
         <div className="grid h-[440px] grid-cols-[1.1fr_1fr] grid-rows-2 gap-3 sm:h-[560px] lg:h-[620px]">
-          <div className="relative row-span-2 overflow-hidden rounded-[24px] bg-white/5">
-            <video
-              ref={videoRef}
-              className="h-full w-full object-cover"
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="metadata"
-              poster="/work/video/hero-loop.webp"
-              aria-label="Freshly repainted Victorian home exterior"
+          {MOSAIC.map((item, index) => (
+            <figure
+              key={item.id}
+              className={`relative overflow-hidden rounded-[24px] bg-white/5 ${index === 0 ? "row-span-2" : ""}`}
             >
-              <source src="/work/video/hero-loop.mp4" type="video/mp4" />
-            </video>
-          </div>
-          <figure className="relative overflow-hidden rounded-[24px]">
-            <img
-              src="/work/deck-1790.webp"
-              alt="Hardwood deck with built-in steps"
-              width="1200"
-              height="1600"
-              fetchPriority="high"
-              className="h-full w-full object-cover"
-            />
-            <figcaption className="absolute left-3 top-3 rounded-full bg-black/45 px-3 py-1.5 text-[12px] font-medium backdrop-blur-md">
-              Decks
-            </figcaption>
-          </figure>
-          <figure className="relative overflow-hidden rounded-[24px]">
-            <img
-              src="/work/kitchen-2505.webp"
-              alt="Kitchen remodel with navy cabinets and blue tile backsplash"
-              width="1024"
-              height="768"
-              fetchPriority="high"
-              className="h-full w-full object-cover"
-            />
-            <figcaption className="absolute left-3 top-3 rounded-full bg-black/45 px-3 py-1.5 text-[12px] font-medium backdrop-blur-md">
-              Kitchens
-            </figcaption>
-          </figure>
+              <img
+                src={`/work/${item.id}.webp`}
+                srcSet={`/work/thumb/${item.id}.webp 540w, /work/${item.id}.webp ${item.w}w`}
+                sizes={
+                  index === 0
+                    ? "(min-width: 1024px) 340px, 50vw"
+                    : "(min-width: 1024px) 300px, 45vw"
+                }
+                alt={item.alt}
+                width={item.w}
+                height={item.h}
+                fetchPriority={index === 0 ? "high" : undefined}
+                decoding="async"
+                className="h-full w-full object-cover"
+              />
+              <figcaption className="absolute left-3 top-3 rounded-full bg-black/45 px-3 py-1.5 text-[12px] font-medium backdrop-blur-md">
+                {item.label}
+              </figcaption>
+            </figure>
+          ))}
         </div>
       </div>
     </section>

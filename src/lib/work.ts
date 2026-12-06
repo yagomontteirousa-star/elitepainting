@@ -21,7 +21,6 @@ export const PHOTOS: { id: string; cat: CategoryKey; w: number; h: number }[] = 
   { id: "exterior-1086", cat: "exterior", w: 1200, h: 1600 },
   { id: "exterior-1612", cat: "exterior", w: 1200, h: 1600 },
   { id: "exterior-2323", cat: "exterior", w: 1200, h: 1600 },
-  { id: "exterior-2447", cat: "exterior", w: 1200, h: 1600 },
   { id: "exterior-3224", cat: "exterior", w: 1600, h: 1200 },
   { id: "exterior-543", cat: "exterior", w: 1200, h: 1600 },
   { id: "exterior-882", cat: "exterior", w: 1200, h: 1600 },
@@ -85,6 +84,5 @@ export const VIDEOS = [
   { id: "video-12", title: "Exterior prep and wash" },
   { id: "video-41", title: "Deck cleaning before refinish" },
   { id: "video-242", title: "Finished composite deck" },
-  { id: "video-116", title: "Completed exterior repaint" },
   { id: "video-142", title: "Bathroom remodel walkthrough" },
 ] as const;

@@ -26,6 +26,8 @@ export function Process() {
         <Reveal className="relative order-last lg:order-first">
           <img
             src="/work/carpentry-3061.webp"
+            srcSet="/work/thumb/carpentry-3061.webp 540w, /work/carpentry-3061.webp 1200w"
+            sizes="(min-width: 1024px) 600px, 92vw"
             alt="Custom built-in with navy cabinets, wine rack, and butcher-block top"
             width="1200"
             height="1600"

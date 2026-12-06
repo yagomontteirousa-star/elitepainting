@@ -9,6 +9,7 @@ import { Reviews } from "@/components/site/Reviews";
 import { ContactSection } from "@/components/site/ContactSection";
 import { Footer } from "@/components/site/Footer";
 import { StickyMobileCTA } from "@/components/site/StickyMobileCTA";
+import { useScrollReveal } from "@/components/site/Reveal";
 import { BUSINESS } from "@/lib/business";
 
 const TITLE = "Elite Carpentry & Painting | Massachusetts";
@@ -96,6 +97,7 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
+  useScrollReveal();
   return (
     <>
       <Header />
