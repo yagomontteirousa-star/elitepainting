@@ -11,5 +11,21 @@ export default defineConfig({
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
+    // The site is a single static marketing page: render it once at build time so visitors get
+    // ready-made HTML from the CDN instead of waiting on a server render (and its cold start).
+    prerender: { enabled: true, crawlLinks: false },
+  },
+  nitro: {
+    // Photos, logos and the font keep their file names between deploys, so let phones reuse them
+    // for a day and refresh in the background for a week instead of re-checking each visit.
+    routeRules: {
+      "/work/**": {
+        headers: { "cache-control": "public, max-age=86400, stale-while-revalidate=604800" },
+      },
+      "/media/**": {
+        headers: { "cache-control": "public, max-age=86400, stale-while-revalidate=604800" },
+      },
+      "/fonts/**": { headers: { "cache-control": "public, max-age=2592000, immutable" } },
+    },
   },
 });

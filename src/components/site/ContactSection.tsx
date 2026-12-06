@@ -1,6 +1,5 @@
 import { useState, type FormEvent, type ReactNode } from "react";
 import { ArrowUpRight, Check, Clock3, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
-import { z } from "zod";
 import { BUSINESS } from "@/lib/business";
 
 const PROJECT_TYPES = [
@@ -13,15 +12,38 @@ const PROJECT_TYPES = [
   "Other",
 ];
 
-const schema = z.object({
-  name: z.string().trim().min(2, "Please enter your name").max(100),
-  phone: z.string().trim().min(7, "Please enter a valid phone number").max(30),
-  email: z.string().trim().email("Please enter a valid email").max(255),
-  projectType: z.string().min(1, "Select a project type"),
-  message: z.string().trim().max(1000).optional(),
-});
+type Fields = {
+  name: string;
+  phone: string;
+  email: string;
+  projectType: string;
+  message: string;
+};
 
-type Errors = Partial<Record<keyof z.infer<typeof schema>, string>>;
+type Errors = Partial<Record<keyof Fields, string>>;
+
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+// Small hand-rolled check keeps a validation library out of the mobile bundle.
+function validate(raw: FormData): { data: Fields; errors: Errors } {
+  const text = (key: string) => String(raw.get(key) ?? "").trim();
+  const data: Fields = {
+    name: text("name"),
+    phone: text("phone"),
+    email: text("email"),
+    projectType: text("projectType"),
+    message: text("message"),
+  };
+  const errors: Errors = {};
+  if (data.name.length < 2 || data.name.length > 100) errors.name = "Please enter your name";
+  if (data.phone.length < 7 || data.phone.length > 30)
+    errors.phone = "Please enter a valid phone number";
+  if (!EMAIL.test(data.email) || data.email.length > 255)
+    errors.email = "Please enter a valid email";
+  if (!data.projectType) errors.projectType = "Select a project type";
+  if (data.message.length > 1000) errors.message = "Please keep the message under 1000 characters";
+  return { data, errors };
+}
 
 const fieldClass =
   "mt-2 min-h-13 w-full rounded-[14px] border border-transparent bg-[#f1efea] px-4 py-3 text-[15px] text-ink outline-none transition-colors placeholder:text-muted-foreground/70 focus:border-primary focus:bg-white";
@@ -33,21 +55,9 @@ export function ContactSection() {
 
   const onSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const form = new FormData(event.currentTarget);
-    const parsed = schema.safeParse({
-      name: form.get("name"),
-      phone: form.get("phone"),
-      email: form.get("email"),
-      projectType: form.get("projectType") ?? "",
-      message: form.get("message") ?? "",
-    });
+    const { data, errors: next } = validate(new FormData(event.currentTarget));
 
-    if (!parsed.success) {
-      const next: Errors = {};
-      parsed.error.issues.forEach((issue) => {
-        const key = issue.path[0] as keyof Errors;
-        if (key && !next[key]) next[key] = issue.message;
-      });
+    if (Object.keys(next).length > 0) {
       setErrors(next);
       setStatus("idle");
       return;
@@ -55,7 +65,6 @@ export function ContactSection() {
 
     setErrors({});
     setStatus("loading");
-    const data = parsed.data;
     const subject = `Free estimate request — ${data.projectType}`;
     const body = [
       `Name: ${data.name}`,

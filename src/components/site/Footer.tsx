@@ -26,10 +26,10 @@ export function Footer() {
         <div className="grid gap-12 lg:grid-cols-[1.3fr_1fr_1fr_1fr]">
           <div>
             <img
-              src="/media/elite-carpentry-painting-logo.webp"
+              src="/media/elite-logo-480.webp"
               alt="Elite Carpentry and Painting"
-              width="640"
-              height="417"
+              width="480"
+              height="313"
               loading="lazy"
               className="h-20 w-auto object-contain"
             />
@@ -94,10 +94,10 @@ export function Footer() {
           >
             Website developed by
             <img
-              src="/media/master-digital-logo.png"
+              src="/media/master-digital-logo.webp"
               alt="Master Digital"
-              width="2038"
-              height="655"
+              width="220"
+              height="71"
               loading="lazy"
               className="h-[22px] w-auto shrink-0 object-contain"
             />

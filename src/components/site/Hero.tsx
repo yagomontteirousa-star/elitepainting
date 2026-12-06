@@ -10,6 +10,7 @@ const MOSAIC = [
     alt: "Modern home exterior with cedar soffits and blue siding",
     w: 1200,
     h: 1600,
+    mid: true,
   },
   {
     id: "bath-2746",
@@ -17,6 +18,7 @@ const MOSAIC = [
     alt: "Bathroom remodel with double vanity and dark accent wall",
     w: 1200,
     h: 1600,
+    mid: true,
   },
   {
     id: "kitchen-2505",
@@ -24,6 +26,7 @@ const MOSAIC = [
     alt: "Kitchen remodel with navy cabinets and blue tile backsplash",
     w: 1024,
     h: 768,
+    mid: false,
   },
 ];
 
@@ -40,10 +43,10 @@ export function Hero() {
       <div className="relative mx-auto grid max-w-[1320px] gap-12 px-5 pb-14 pt-24 sm:px-8 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-16 lg:pb-24 lg:pt-32">
         <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
           <img
-            src="/media/elite-carpentry-painting-logo.webp"
+            src="/media/elite-logo-480.webp"
             alt="Elite Carpentry and Painting"
-            width="640"
-            height="417"
+            width="480"
+            height="313"
             fetchPriority="high"
             className="mb-8 h-[118px] w-auto object-contain drop-shadow-[0_12px_40px_rgba(15,123,196,0.45)] sm:h-[140px] lg:h-[150px]"
           />
@@ -86,11 +89,17 @@ export function Hero() {
             >
               <img
                 src={`/work/${item.id}.webp`}
-                srcSet={`/work/thumb/${item.id}.webp 540w, /work/${item.id}.webp ${item.w}w`}
+                srcSet={[
+                  `/work/thumb/${item.id}.webp 540w`,
+                  item.mid && `/work/mid/${item.id}.webp 720w`,
+                  `/work/${item.id}.webp ${item.w}w`,
+                ]
+                  .filter(Boolean)
+                  .join(", ")}
                 sizes={
                   index === 0
-                    ? "(min-width: 1024px) 340px, 50vw"
-                    : "(min-width: 1024px) 300px, 45vw"
+                    ? "(min-width: 1024px) 340px, 48vw"
+                    : "(min-width: 1024px) 300px, 44vw"
                 }
                 alt={item.alt}
                 width={item.w}

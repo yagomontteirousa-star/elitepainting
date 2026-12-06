@@ -39,10 +39,10 @@ export function Header() {
           tabIndex={scrolled || open ? 0 : -1}
         >
           <img
-            src="/media/elite-carpentry-painting-logo.webp"
+            src="/media/elite-logo-480.webp"
             alt="Elite Carpentry and Painting"
-            width="640"
-            height="417"
+            width="480"
+            height="313"
             className="h-[46px] w-auto object-contain"
           />
         </a>
