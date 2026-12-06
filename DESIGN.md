@@ -4,37 +4,38 @@
 
 ## Direction
 
-**Tailored Finish Atelier** — Elite's work is presented like a made-to-measure craft studio: composed, exact, tactile, and confident. The site should feel closer to an architectural finish portfolio than a generic contractor template.
+**Graphite & Elite Blue** — confident, contemporary, built around real job-site work. Dark graphite stages for the hero and portfolio, warm bone pages for reading, and the bright blue of the Elite saw-blade logo as the single accent. Its own identity, deliberately distinct from Camila's Cleaning (no serif, no ivory/navy editorial, no square controls).
 
 ## Visual World
 
-- Warm mineral-white pages paired with deep blue-black work surfaces.
-- Elite blue is a precise accent for actions, measurements, and small identity details, not a background wash.
-- Authentic project photography is the dominant material. Images use deliberate architectural crops and generous negative space.
-- Fine seams, restrained labels, and small utility annotations borrow from tailoring and finish schedules without becoming decorative costume.
+- Graphite #0d1014 (hero, work, footer), bone #f3f1ec (services, process), sand #e8e4dc (reviews).
+- Elite blue #0f7bc4 for primary actions and the contact panel; light blue #5bbcf5 for accents on dark.
+- Only real Elite project photos and crew videos (`public/work`). No stock, no renders.
+- Rounded media (18–28px), pill buttons and tabs, soft deep shadows.
 
 ## Typography
 
-- Gloock carries large editorial statements and gives the work a bespoke, residential character.
-- Manrope carries navigation, body copy, service labels, and controls with clear contemporary utility.
-- Display type remains below 6rem, uses restrained negative tracking, and is balanced across breakpoints.
+- Archivo variable for everything. Headlines: weight 750, width 118% (expanded), tight -0.035em tracking, `clamp()` sizes so mobile never inherits desktop scale.
+- Body 15–17px at normal width. Small uppercase eyebrows with 0.14em tracking.
 
 ## Composition
 
-- The first viewport pairs a concise conversion message with an asymmetrical project-film frame.
-- Proof follows the eye: real work first, four concise service categories second, process and reviews after.
-- Major media can use 24–32px rounding. Content cards stay at 12–16px; pills are reserved for compact controls and calls to action.
-- Sections are separated by changes in surface and rhythm rather than repeated borders.
+1. Floating pill header (transparent over hero, graphite glass on scroll).
+2. Hero: expanded headline + CTAs + Google rating; mosaic of hero loop video and two photos; stats bar.
+3. Services: desktop index list with live image preview; mobile swipe cards. Each opens its gallery filter.
+4. Work: category pills with counts, masonry that keeps each photo's real proportion, 12 shown then "Show all", full-screen viewer; crew video strip (loads on tap).
+5. Process: four numbered steps beside a layered photo pair.
+6. Reviews: rating card + two counter-moving rows of the 18 real Google reviews.
+7. Contact: Elite-blue panel, call/text/email pills, white form card.
+8. Footer: graphite, logo, three columns, Master Digital credit.
 
 ## Interaction
 
-- One authored motion moment: the hero project film plays silently and can be paused with a clearly labeled control.
-- Gallery images lift and scale subtly on hover; captions remain stable and readable.
-- Buttons use short vertical lift and softened shadow. Keyboard focus is always visible.
-- Reduced-motion users receive a still poster and immediate state changes.
+- Fade-up reveals via IntersectionObserver (content visible without JS); disabled under reduced motion.
+- Hero video muted loop with pause control; reduced motion pauses it.
+- Viewer: native `<dialog>`, Esc/arrow keys, close button, click outside, background scroll locked.
+- Mobile sticky action bar appears only after the hero.
 
 ## Responsive Behavior
 
-- Desktop uses offset media and varied image spans.
-- Tablet preserves the editorial hierarchy with two-column media.
-- At 375px, everything becomes a single clear narrative; gallery crops remain intentional, controls remain at least 44px high, and no visual ornament creates horizontal overflow.
+- Tested at 375px and 1440px. No page-level horizontal scroll; horizontal strips scroll inside themselves. Tap targets ≥44px.

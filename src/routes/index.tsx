@@ -1,10 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Header } from "@/components/site/Header";
 import { Hero } from "@/components/site/Hero";
-import { TrustBar } from "@/components/site/TrustBar";
 import { Services } from "@/components/site/Services";
 import { Gallery } from "@/components/site/Gallery";
-import { WhyElite } from "@/components/site/WhyElite";
+import { BeforeAfter } from "@/components/site/BeforeAfter";
+import { Process } from "@/components/site/Process";
 import { Reviews } from "@/components/site/Reviews";
 import { ContactSection } from "@/components/site/ContactSection";
 import { Footer } from "@/components/site/Footer";
@@ -13,9 +13,9 @@ import { BUSINESS } from "@/lib/business";
 
 const TITLE = "Elite Carpentry & Painting | Massachusetts";
 const DESCRIPTION =
-  "Premium interior and exterior painting, finish carpentry, wood finishing, and repairs across Greater Boston, the North Shore, and the South Shore.";
+  "Interior and exterior painting, decks, bathroom and kitchen remodels, and finish carpentry across Greater Boston, the North Shore, and the South Shore.";
 const CANONICAL = "https://www.elitecarpentryandpainting.com/";
-const SOCIAL_IMAGE = `${CANONICAL}media/project-multifamily-exterior.webp`;
+const SOCIAL_IMAGE = `${CANONICAL}og-elite.jpg`;
 
 export const Route = createFileRoute("/")({
   component: Index,
@@ -29,11 +29,11 @@ export const Route = createFileRoute("/")({
       { property: "og:url", content: CANONICAL },
       { property: "og:locale", content: "en_US" },
       { property: "og:image", content: SOCIAL_IMAGE },
-      { property: "og:image:width", content: "1080" },
-      { property: "og:image:height", content: "820" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
       {
         property: "og:image:alt",
-        content: "Completed exterior painting project by Elite Carpentry and Painting",
+        content: "Hardwood deck built by Elite Carpentry and Painting",
       },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: TITLE },
@@ -83,10 +83,10 @@ export const Route = createFileRoute("/")({
           knowsAbout: [
             "Interior painting",
             "Exterior painting",
-            "Wood finishing",
             "Finish carpentry",
-            "Drywall repair",
-            "Surface preparation",
+            "Deck building",
+            "Bathroom remodeling",
+            "Kitchen remodeling",
           ],
         }),
       },
@@ -100,10 +100,10 @@ function Index() {
       <Header />
       <main>
         <Hero />
-        <TrustBar />
-        <Gallery />
         <Services />
-        <WhyElite />
+        <Gallery />
+        <BeforeAfter />
+        <Process />
         <Reviews />
         <ContactSection />
       </main>

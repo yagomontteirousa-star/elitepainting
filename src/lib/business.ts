@@ -14,8 +14,9 @@ export const BUSINESS = {
 } as const;
 
 export const NAV = [
-  { label: "Work", href: "#work" },
   { label: "Services", href: "#services" },
+  { label: "Our Work", href: "#work" },
+  { label: "Process", href: "#process" },
   { label: "Reviews", href: "#reviews" },
   { label: "Contact", href: "#contact" },
 ] as const;
