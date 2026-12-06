@@ -33,7 +33,7 @@ export const Route = createFileRoute("/")({
       { property: "og:image:height", content: "630" },
       {
         property: "og:image:alt",
-        content: "Hardwood deck built by Elite Carpentry and Painting",
+        content: "Elite Carpentry and Painting logo",
       },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: TITLE },
