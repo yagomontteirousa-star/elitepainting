@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://www.elitecarpentryandpainting.com/sitemap.xml
+Sitemap: https://elitepainting-gilt.vercel.app/sitemap.xml

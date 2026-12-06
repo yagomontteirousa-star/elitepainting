@@ -14,7 +14,8 @@ import { BUSINESS } from "@/lib/business";
 const TITLE = "Elite Carpentry & Painting | Massachusetts";
 const DESCRIPTION =
   "Interior and exterior painting, decks, bathroom and kitchen remodels, and finish carpentry across Greater Boston, the North Shore, and the South Shore.";
-const CANONICAL = "https://www.elitecarpentryandpainting.com/";
+const CANONICAL = "https://elitepainting-gilt.vercel.app/";
+// TODO: switch back to https://www.elitecarpentryandpainting.com/ (also robots.txt, sitemap.xml) once the domain points to Vercel.
 const SOCIAL_IMAGE = `${CANONICAL}og-elite.jpg`;
 
 export const Route = createFileRoute("/")({
@@ -47,7 +48,7 @@ export const Route = createFileRoute("/")({
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "HomeAndConstructionBusiness",
-          "@id": "https://www.elitecarpentryandpainting.com/#business",
+          "@id": "https://elitepainting-gilt.vercel.app/#business",
           name: BUSINESS.name,
           description: DESCRIPTION,
           telephone: "+1-781-866-1372",
